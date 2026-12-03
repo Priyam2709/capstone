@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DRISHTI-AI: IEEE Research Paper</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 14mm 18mm 14mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 9.5pt;
+    line-height: 1.32;
+    color: #111827;
+    margin: 0;
+    padding: 0;
+  }
+  .title-block {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  h1.paper-title {
+    font-size: 17pt;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 6px 0;
+  }
+  .paper-subtitle {
+    font-size: 9pt;
+    font-style: italic;
+    color: #374151;
+    margin-bottom: 10px;
+  }
+  .authors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px 12px;
+    font-size: 8.5pt;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #d1d5db;
+    padding-bottom: 8px;
+  }
+  .author-card strong { font-size: 9pt; }
+  .two-col {
+    column-count: 2;
+    column-gap: 16px;
+    text-align: justify;
+  }
+  .abstract-box {
+    margin-bottom: 8px;
+  }
+  .abstract-box p { margin: 0 0 6px 0; }
+  .keywords {
+    font-size: 8.5pt;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 10px 0 5px 0;
+    letter-spacing: 0.4px;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 9.5pt;
+    font-weight: 700;
+    font-style: italic;
+    margin: 8px 0 4px 0;
+    break-after: avoid;
+  }
+  p { margin: 0 0 6px 0; }
+  ol, ul {
+    margin: 4px 0 6px 0;
+    padding-left: 16px;
+  }
+  li { margin-bottom: 3px; }
+  .eq {
+    text-align: center;
+    font-style: italic;
+    margin: 6px 0;
+    padding: 4px 0;
+    background: #f9fafb;
+    border-radius: 3px;
+  }
+  .eq-num {
+    float: right;
+    font-style: normal;
+    padding-right: 4px;
+  }
+  .table-wrap {
+    break-inside: avoid;
+    margin: 8px 0;
+  }
+  .table-caption {
+    font-size: 8pt;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.4pt;
+    margin-bottom: 6px;
+  }
+  th, td {
+    border-top: 1px solid #374151;
+    border-bottom: 1px solid #374151;
+    padding: 3px 3px;
+    text-align: center;
+  }
+  th {
+    background: #f3f4f6;
+    font-weight: 700;
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tr.hl td { font-weight: 700; background: #ecfdf5; }
+  .fig-wrap {
+    break-inside: avoid;
+    text-align: center;
+    margin: 8px 0;
+  }
+  .fig-wrap img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #e5e7eb;
+  }
+  .fig-caption {
+    font-size: 8pt;
+    text-align: justify;
+    margin-top: 3px;
+  }
+  .refs {
+    font-size: 8pt;
+    padding-left: 14px;
+  }
+  .refs li { margin-bottom: 3px; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 8.2pt;
+    background: #f3f4f6;
+    padding: 0 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="title-block">
+  <h1 class="paper-title">DRISHTI-AI: Real-Time Explainable Diabetic Retinopathy Triage on Edge CPUs Using Lightweight Inverted Residuals and Hierarchical Clinical Referral</h1>
+  <div class="paper-subtitle">Smart India Hackathon (SIH26038) Capstone Research Manuscript</div>
+  <div class="authors-grid">
+    <div class="author-card"><strong>1st Rajbardhan Kumar</strong><br>Machine Learning 1 (MobileNetV2)<br>ID: 12326119</div>
+    <div class="author-card"><strong>2nd Priyam Saxena</strong><br>Machine Learning 2 (ResNet-150/152)<br>ID: 12313674</div>
+    <div class="author-card"><strong>3rd Kadambala Likhith</strong><br>Machine Learning 3 (EfficientNet &amp; XAI)<br>ID: 12314034</div>
+    <div class="author-card"><strong>4th Subham Panigrahi</strong><br>Data Science 1 (Dataset &amp; IQA)<br>ID: 12312794</div>
+    <div class="author-card"><strong>5th Konduri Mrunal</strong><br>Data Science 2 (Enhancement &amp; Queues)<br>ID: 12316339</div>
+    <div class="author-card"><strong>6th Vaibhav Raj</strong><br>Full Stack (Clinical PACS &amp; ABDM)<br>ID: 12325142</div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="abstract-box">
+    <p><strong><em>Abstract</em>—Diabetic Retinopathy (DR) is a leading cause of preventable blindness among working-age adults, yet over 70% of India's rural population lacks timely access to retinal specialists. Existing deep learning screening systems frequently rely on heavy server-grade convolutional or transformer backbones (25M–138M parameters) that cannot execute in real time on non-GPU Primary Health Centre (PHC) laptops, while functioning as opaque black boxes. We present <em>DRISHTI-AI</em> (Diabetic Retinopathy Intelligent Screening with Hierarchical Triage &amp; Interpretability), an edge-deployable clinical decision-support pipeline combining CIELAB Rayleigh Contrast Limited Adaptive Histogram Equalization (CLAHE), circular fundus cropping, inverse-frequency weighted transfer learning using MobileNetV2 (2.23M parameters, 8.7 MB <code>.pth</code> / 2.77 MB quantized <code>.tflite</code>) and EfficientNet-B0 (4.01M parameters, 15.6 MB), two-tier hierarchical referral triage, and Grad-CAM visual explainability. Evaluated on the official IDRiD Track B hold-out test cohort (<em>N</em> = 103), EfficientNet-B0 achieves a Quadratic Weighted Kappa (&kappa;<sub>w</sub>) of 0.6473, 54.37% 5-class accuracy, 84.38% Referable DR sensitivity, and 79.49% specificity at 41.51 ms CPU latency, while MobileNetV2 achieves 85.94% Referable DR sensitivity (exceeding the WHO &ge;80% threshold), 71.79% specificity, and &kappa;<sub>w</sub> = 0.5823 at 43.47 ms CPU latency. Both edge-tuned models substantially outperform a legacy 666.8 MB ResNet-152 checkpoint (256.01 ms CPU, &kappa;<sub>w</sub> = 0.2034).</strong></p>
+  </div>
+  <div class="keywords"><strong><em>Index Terms</em>—Diabetic Retinopathy, MobileNetV2, EfficientNet-B0, Edge AI, Tele-Ophthalmology, Grad-CAM, IDRiD, CIELAB CLAHE.</strong></div>
+
+  <h2>I. Introduction</h2>
+  <p>India is home to over 77 million diabetic patients, a figure projected to exceed 100 million by 2030. Diabetic Retinopathy (DR) progresses asymptomatically during its early non-proliferative stages (Mild and Moderate NPDR), causing rural patients to present at tertiary hospitals only after irreversible vision loss or vitreous hemorrhage has occurred. While more than 80% of ophthalmologists practice in urban centres, rural Primary Health Centres (PHCs) and mobile screening camps lack both specialist graders and GPU-equipped servers.</p>
+  <p>Automated retinal screening has made substantial progress using deep Convolutional Neural Networks (CNNs) and Vision Transformers [1]. However, three major translational barriers prevent deployment in rural Indian PHCs:</p>
+  <ol>
+    <li><strong>Compute &amp; Storage Overhead:</strong> Heavy backbones such as ResNet-152 (58.2M–60.2M parameters) and VGG-16 (138.4M parameters) require 256–420 ms per image on standard CPUs, making them impractical for battery-powered handheld ophthalmoscopes and non-GPU camp laptops.</li>
+    <li><strong>Severe Class Imbalance:</strong> Clinical fundus cohorts such as the Indian Diabetic Retinopathy Image Dataset (IDRiD) [2] exhibit extreme skew across the 5-stage ICDR scale, causing unweighted classifiers to collapse toward majority classes.</li>
+    <li><strong>Clinical Trust &amp; Interoperability:</strong> Rural medical officers require transparent visual justification (saliency overlays over microaneurysms, exudates, and neovascular tufts) alongside structured clinical triage.</li>
+  </ol>
+
+  <h2>II. Methodology</h2>
+  <h3>A. Dataset &amp; Preprocessing Pipeline</h3>
+  <p>Experiments were conducted on the official <strong>IDRiD Disease Grading (Track B)</strong> dataset [2], consisting of 516 high-resolution (4288 &times; 2848) retinal fundus captures partitioned into 413 training images (stratified 85%/15% into training and validation splits) and an official hold-out test set of <em>N</em> = 103 patient scans: Grade 0 (No DR, <em>N</em><sub>0</sub> = 34), Grade 1 (Mild NPDR, <em>N</em><sub>1</sub> = 5), Grade 2 (Moderate NPDR, <em>N</em><sub>2</sub> = 32), Grade 3 (Severe NPDR, <em>N</em><sub>3</sub> = 19), and Grade 4 (Proliferative DR, <em>N</em><sub>4</sub> = 13).</p>
+  <p>Each raw fundus scan undergoes deterministic preprocessing prior to 224 &times; 224 &times; 3 resizing: (1) <strong>Circular Fundus Mask Crop</strong> via luminance thresholding to remove black borders; and (2) <strong>CIELAB Rayleigh CLAHE</strong> (<code>clipLimit=2.0</code>, 8 &times; 8 grid) applied exclusively to the perceptual luminance (<em>L*</em>) channel while preserving chromaticity (<em>a*, b*</em>).</p>
+
+  <h3>B. Transfer Learning &amp; Loss Formulation</h3>
+  <p>We evaluate <strong>MobileNetV2</strong> [3] (2,230,277 total / 1,687,749 trainable params; <code>features[:14]</code> frozen) and <strong>EfficientNet-B0</strong> [5] (4,013,953 total / 3,705,293 trainable params; <code>features[:5]</code> frozen) in PyTorch 2.14 / Torchvision 0.29. To counteract severe class imbalance, we apply Inverse-Frequency Weighted Cross-Entropy Loss:</p>
+  <div class="eq"><span class="eq-num">(1)</span>L<sub>WCE</sub> = &minus; &Sigma;<sub>c=0..4</sub> w<sub>c</sub> y<sub>c</sub> log(&ycirc;<sub>c</sub>), &nbsp; w<sub>c</sub> = N / (5 N<sub>c</sub>)</div>
+  <p>yielding penalty weights <em>w</em> = [0.62, 4.13, 0.61, 1.12, 1.69]. Training runs for 15 epochs using AdamW (lr = 10<sup>&minus;4</sup>, weight decay = 10<sup>&minus;4</sup>), gradient clipping (&Vert;g&Vert;<sub>2</sub> &le; 1.0), and Cosine Annealing (&eta;<sub>min</sub> = 10<sup>&minus;6</sup>).</p>
+
+  <h3>C. Two-Tier Hierarchical Triage &amp; Grad-CAM</h3>
+  <p>Multi-class outputs map to <strong>Level 1</strong> (Healthy Grade 0 vs. Any DR 1–4) and <strong>Level 2</strong> (Non-Referable 0–1 vs. Referable DR 2–4). Grad-CAM [6] hooks onto the final convolutional expansion layer (<code>model.features[-1]</code>) to localize microaneurysms, hard exudates, and neovascularization:</p>
+  <div class="eq"><span class="eq-num">(2)</span>&alpha;<sub>k</sub><sup>c</sup> = (1/Z) &Sigma;<sub>i,j</sub> (&part;Y<sup>c</sup> / &part;A<sub>i,j</sub><sup>k</sup>), &nbsp; L<sup>c</sup> = ReLU(&Sigma;<sub>k</sub> &alpha;<sub>k</sub><sup>c</sup> A<sup>k</sup>)</div>
+
+  <h2>III. Experimental Results</h2>
+  <h3>A. MobileNetV2 Benchmark on IDRiD (N = 103)</h3>
+  <div class="table-wrap">
+    <div class="table-caption">Table I: Diagnostic Performance of DRISHTI-AI (MobileNetV2) on IDRiD (N=103)</div>
+    <table>
+      <thead>
+        <tr><th>Clinical Stage</th><th>Prec.</th><th>Recall</th><th>F1</th><th>Sup.</th><th>Target Condition</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0 – No DR</td><td>62.86%</td><td>64.71%</td><td>0.6377</td><td>34</td><td>Healthy Retina</td></tr>
+        <tr><td>1 – Mild NPDR</td><td>0.00%</td><td>0.00%</td><td>0.0000</td><td>5</td><td>Microaneurysms</td></tr>
+        <tr><td>2 – Moderate NPDR</td><td>52.00%</td><td>40.62%</td><td>0.4561</td><td>32</td><td>Exudates / Hemorrhages</td></tr>
+        <tr><td>3 – Severe NPDR</td><td>33.33%</td><td>31.58%</td><td>0.3243</td><td>19</td><td>4-2-1 Rule Progression</td></tr>
+        <tr><td>4 – Proliferative</td><td>30.43%</td><td>53.85%</td><td>0.3889</td><td>13</td><td>Neovascularization</td></tr>
+        <tr><td>Macro Avg</td><td>35.73%</td><td>38.15%</td><td>0.3614</td><td>103</td><td>Unweighted 5-Class</td></tr>
+        <tr class="hl"><td>Weighted Avg</td><td>46.89%</td><td>46.60%</td><td>0.4611</td><td>103</td><td>&kappa;<sub>w</sub> = 0.5823</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size: 7.8pt;"><strong>Level 1 Binary Acc:</strong> 80.58% | <strong>Level 2 Referable Sens:</strong> 85.94% (WHO &ge;80%) | <strong>Spec:</strong> 71.79% (TP=55, FN=9, FP=11, TN=28) | <strong>CPU Latency:</strong> 43.47 ms.</p>
+  </div>
+
+  <div class="fig-wrap">
+    <img src="figures/chart1_confusion_and_metrics.png" alt="Confusion Matrix and Stage-Wise Metrics">
+    <div class="fig-caption"><strong>Fig. 1.</strong> Left: 5 &times; 5 confusion matrix on the IDRiD Track B test cohort (<em>N</em>=103). Right: Stage-wise Precision, Recall, and F1-Score (&kappa;<sub>w</sub> = 0.5823).</div>
+  </div>
+
+  <h3>B. Measured Multi-Model &amp; Ablation Study (N = 103)</h3>
+  <div class="table-wrap">
+    <div class="table-caption">Table II: Measured Multi-Model &amp; Ablation Comparison on IDRiD (N=103)</div>
+    <table>
+      <thead>
+        <tr><th>Model / Variant</th><th>Params</th><th>Size</th><th>CPU</th><th>QWK</th><th>Acc</th><th>Sens</th><th>Spec</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl"><td>EfficientNet-B0 (Full)</td><td>4.01M</td><td>15.6MB</td><td>41.5ms</td><td>0.6473</td><td>54.37%</td><td>84.38%</td><td>79.49%</td></tr>
+        <tr class="hl"><td>MobileNetV2 (Full)</td><td>2.23M</td><td>8.7MB</td><td>43.5ms</td><td>0.5823</td><td>46.60%</td><td>85.94%</td><td>71.79%</td></tr>
+        <tr><td>MobileNetV2 (Unweighted)</td><td>2.23M</td><td>8.75MB</td><td>36.5ms</td><td>0.5264</td><td>46.60%</td><td>82.81%</td><td>64.10%</td></tr>
+        <tr><td>MobileNetV2 (Raw RGB)</td><td>2.23M</td><td>8.75MB</td><td>32.7ms</td><td>0.5006</td><td>42.72%</td><td>87.50%</td><td>58.97%</td></tr>
+        <tr><td>ResNet-152 (Saved Ckpt)</td><td>58.15M</td><td>666.8MB</td><td>256.0ms</td><td>0.2034</td><td>16.50%</td><td>54.69%</td><td>82.05%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fig-wrap">
+    <img src="figures/chart2_model_tradeoff.png" alt="Latency vs Sensitivity Trade-Off">
+    <div class="fig-caption"><strong>Fig. 2.</strong> CPU Latency vs. Referable DR Sensitivity trade-off. Both EfficientNet-B0 (&kappa;<sub>w</sub> = 0.6473, 41.5 ms) and MobileNetV2 (85.94% sens, 8.7 MB) operate inside the sub-50 ms Optimal Edge Zone.</div>
+  </div>
+
+  <p><strong>Key Empirical Findings:</strong> Removing CIELAB CLAHE (Raw RGB) drops MobileNetV2 &kappa;<sub>w</sub> from 0.5823 to 0.5006 and specificity from 71.79% to 58.97%. Removing inverse-frequency weights drops &kappa;<sub>w</sub> to 0.5264. EfficientNet-B0 achieves the highest overall ordinal agreement (&kappa;<sub>w</sub> = 0.6473) and specificity (79.49%), whereas MobileNetV2 delivers the highest Referable DR sensitivity (85.94%) and smallest footprint (8.7 MB / 2.77 MB <code>.tflite</code>).</p>
+
+  <h2>IV. Limitations &amp; Ongoing Work</h2>
+  <p>Active work continues on cross-dataset generalization across APTOS-2019, Messidor, and EyePACS, calibration of the 5-parameter optical IQA gatekeeper against real cataract vs. defocus artifacts, and field trials integrating ABDM FHIR R4 clinical reporting.</p>
+
+  <h2>V. Conclusion</h2>
+  <p>DRISHTI-AI demonstrates that WHO-standard Referable DR triage (&ge;80% sensitivity) is achievable on non-GPU rural PHC laptops in under 45 ms per scan using compact edge-tuned CNNs (EfficientNet-B0 and MobileNetV2) paired with CIELAB CLAHE, weighted loss, and Grad-CAM interpretability.</p>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li>V. Gulshan et al., "Development and validation of a deep learning algorithm for detection of diabetic retinopathy in retinal fundus photographs," <em>JAMA</em>, vol. 316, no. 22, pp. 2402–2410, 2016.</li>
+    <li>P. Porwal et al., "Indian Diabetic Retinopathy Image Dataset (IDRiD)," <em>Data</em>, vol. 3, no. 3, p. 25, 2018.</li>
+    <li>M. Sandler et al., "MobileNetV2: Inverted residuals and linear bottlenecks," <em>CVPR</em>, pp. 4510–4520, 2018.</li>
+    <li>K. He et al., "Deep residual learning for image recognition," <em>CVPR</em>, pp. 770–778, 2016.</li>
+    <li>M. Tan and Q. V. Le, "EfficientNet: Rethinking model scaling for CNNs," <em>ICML</em>, pp. 6105–6114, 2019.</li>
+    <li>R. R. Selvaraju et al., "Grad-CAM: Visual explanations from deep networks via gradient-based localization," <em>ICCV</em>, pp. 618–626, 2017.</li>
+  </ol>
+</div>
+
+</body>
+</html>

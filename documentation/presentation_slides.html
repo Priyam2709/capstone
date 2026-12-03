@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRISHTI-AI | Capstone Project Presentation Deck</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --teal: #0f766e;
+      --teal-light: #14b8a6;
+      --blue: #2563eb;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fed7aa;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #0b1120;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .header-bar {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #94a3b8;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+    .header-bar .badge {
+      background: var(--navy-light);
+      color: var(--teal-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid rgba(20, 184, 166, 0.3);
+    }
+    .deck-container {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 9;
+      background: var(--bg);
+      border-radius: 12px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 40px 50px;
+      flex-direction: column;
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow-y: auto;
+    }
+    .slide.active {
+      display: flex;
+    }
+    /* Dark Slide 1 */
+    .slide.dark {
+      background: var(--navy);
+      color: #f8fafc;
+      justify-content: center;
+      position: relative;
+    }
+    .slide.dark::before {
+      content: "";
+      position: absolute;
+      left: 45px;
+      top: 15%;
+      bottom: 15%;
+      width: 6px;
+      background: var(--teal-light);
+      border-radius: 4px;
+    }
+    .title-content {
+      padding-left: 30px;
+    }
+    .title-subheading {
+      color: var(--teal-light);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .main-title {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .title-subtitle {
+      font-size: 1.3rem;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+    .title-tagline {
+      font-size: 1.05rem;
+      font-style: italic;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+    .team-grid-title {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 16px 20px;
+      max-width: 900px;
+      margin-bottom: 16px;
+    }
+    .team-grid-title h4 {
+      color: #38bdf8;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .team-grid-title .team-members {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+    .title-status-pill {
+      display: inline-block;
+      background: rgba(15, 118, 110, 0.2);
+      border: 1px solid var(--teal-light);
+      color: var(--teal-light);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Light Slides (2-17) */
+    .slide-header {
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .slide-category {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .slide-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .cards-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.achieved {
+      border: 1.5px solid var(--green-border);
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+    }
+    .card.ongoing {
+      border: 1.5px solid var(--amber-border);
+      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+    }
+    .card.info {
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+    }
+    .card-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .card.achieved .card-badge { color: var(--green); }
+    .card.ongoing .card-badge { color: var(--amber); }
+    .card.info .card-badge { color: var(--blue); }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    .card-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #334155;
+      line-height: 1.45;
+    }
+    .card-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 10px;
+    }
+    .card-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--teal);
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .card-list li strong {
+      color: var(--navy);
+    }
+
+    /* Styled Data Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .data-table th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: center;
+      padding: 8px 10px;
+      font-weight: 600;
+    }
+    .data-table th:first-child { text-align: left; }
+    .data-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-main);
+    }
+    .data-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+    .data-table tr:nth-child(even) { background: #f8fafc; }
+    .data-table tr.highlight {
+      background: #ecfdf5;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    /* Controls Bar */
+    .controls {
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #94a3b8;
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      background: var(--navy-light);
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    button:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal-light);
+    }
+    .slide-indicator {
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .nav-hints {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-bar">
+    <div><strong>DRISHTI-AI</strong> | Capstone Engineering Presentation Deck</div>
+    <div class="badge">SIH26038 • Initial Phases Underway • Work In Progress</div>
+  </div>
+
+  <div class="deck-container" id="deck">
+
+    <!-- SLIDE 1: Title Slide -->
+    <div class="slide dark active" id="slide-1">
+      <div class="title-content">
+        <div class="title-subheading">SMART INDIA HACKATHON (PROBLEM ID: SIH26038) | CAPSTONE ENGINEERING PROJECT</div>
+        <h1 class="main-title">DRISHTI-AI</h1>
+        <div class="title-subtitle">Diabetic Retinopathy Intelligent Screening with Hierarchical Triage & Interpretability</div>
+        <div class="title-tagline">An Edge-Deployable Tele-Ophthalmic Decision-Support System for Rural Primary Health Centres</div>
+        
+        <div class="team-grid-title">
+          <h4>Project Team Members (6 Engineering Domains):</h4>
+          <div class="team-members">
+            <div>• <strong>Subham Panigrahi</strong> (12312794) - Data Science 1 (Dataset & IQA)</div>
+            <div>• <strong>Priyam Saxena</strong> (12313674) - Machine Learning 2 (ResNet-150)</div>
+            <div>• <strong>Konduri Mrunal</strong> (12316339) - Data Science 2 (Enhancement & Queues)</div>
+            <div>• <strong>Kadambala Likhith</strong> (12314034) - Machine Learning 3 (EfficientNet)</div>
+            <div>• <strong>Rajbardhan Kumar</strong> (12326119) - Machine Learning 1 (MobileNet)</div>
+            <div>• <strong>Vaibhav Raj</strong> (12325142) - Full Stack (Clinical PACS & ABDM)</div>
+          </div>
+        </div>
+
+        <div class="title-status-pill">Status: Initial Phases Established • Work In Progress</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: About It -->
+    <div class="slide" id="slide-2">
+      <div class="slide-header">
+        <div class="slide-category">DRISHTI-AI | CAPSTONE PROJECT (SIH26038)</div>
+        <div class="slide-title">About DRISHTI-AI: System Overview & Architecture</div>
+      </div>
+      <div class="cards-row">
+        <div class="card info">
+          <div class="card-badge">[ OVERVIEW / ANALYSIS ]</div>
+          <div class="card-title">What is DRISHTI-AI?</div>
+          <ul class="card-list">
+            <li><strong>Rural Tele-Ophthalmic Assistant:</strong> Edge-native, AI-driven retinal screening assistant engineered specifically for rural Primary Health Centres (PHCs) and community screening camps.</li>
+            <li><strong>Zero GPU Dependency:</strong> Runs directly on standard laptops, enabling community health workers (ASHAs) to capture and triage retinal scans locally without high-speed internet.</li>
+            <li><strong>Multi-Stage Intelligence:</strong> Integrates optical quality verification, vascular contrast enhancement, transfer learning classification, and anatomical landmark localization.</li>
+            <li><strong>Transparent Justification:</strong> Combines deep neural networks with Explainable AI (Grad-CAM) to justify clinical triage decisions to visiting medical officers.</li>
+            <li><strong>National Standards Compliant:</strong> Compliant with Indian healthcare standards via Ayushman Bharat Digital Mission (ABDM) FHIR R4 clinical JSON generation.</li>
+          </ul>
+        </div>
+        <div class="card info">
+          <div class="card-badge">[ OVERVIEW / ANALYSIS ]</div>
+          <div class="card-title">End-to-End Multi-Stage Pipeline</div>
+          <ul class="card-list">
+            <li><strong>Stage 1 - Optical Quality Gate (IQA):</strong> Pre-inference evaluation of blur, illumination, and contrast to prompt immediate recapture of ungradable scans.</li>
+            <li><strong>Stage 2 - Retinal Enhancement:</strong> CIELAB-space Rayleigh CLAHE and background flattening to reveal subtle capillary lesions without color distortion.</li>
+            <li><strong>Stage 3 - Deep Learning Classification:</strong> Multi-model comparative study evaluating ResNet-150, MobileNet, and EfficientNet architectures across 5 ICDR clinical stages.</li>
+            <li><strong>Stage 4 - Anatomical Landmark Localization:</strong> Tracking Optic Disc, Cup-to-Disc Ratio (CDR), and Fovea centralis for Macular Edema risk.</li>
+            <li><strong>Stage 5 - Explainable AI (XAI):</strong> High-resolution saliency overlays pinpointing microaneurysms and hemorrhages.</li>
+            <li><strong>Stage 6 - Workstation & Reporting:</strong> Dual-mode PACS console and single-page A4 doctor consultation printouts.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Why We Chose -->
+    <div class="slide" id="slide-3">
+      <div class="slide-header">
+        <div class="slide-category">DRISHTI-AI | CAPSTONE PROJECT (SIH26038)</div>
+        <div class="slide-title">Why We Chose This: The Rural Diabetic Blindness Crisis</div>
+      </div>
+      <div class="cards-row">
+        <div class="card ongoing">
+          <div class="card-badge">[ CURRENT STATUS: CLINICAL MOTIVATION ]</div>
+          <div class="card-title">The Reality of Healthcare Inequality in India</div>
+          <ul class="card-list">
+            <li><strong>Diabetes Epidemic:</strong> India is home to over 77 million diabetic patients, projected to exceed 100 million by 2030, putting millions at imminent risk of Diabetic Retinopathy.</li>
+            <li><strong>Severe Specialist Disparity:</strong> Over 80% of ophthalmologists and retinal specialists practice in major urban cities, while 70% of the rural population lacks specialist access.</li>
+            <li><strong>Asymptomatic Progression:</strong> In early stages (Mild and Moderate NPDR), Diabetic Retinopathy exhibits zero pain and minimal visual symptoms.</li>
+            <li><strong>Late-Stage Presentation:</strong> Rural patients typically visit tertiary hospitals only after irreversible sight loss or vitreous hemorrhage has occurred.</li>
+            <li><strong>Socioeconomic Burden:</strong> Preventable blindness severely impacts rural agricultural families and wage earners, compounding poverty.</li>
+          </ul>
+        </div>
+        <div class="card achieved">
+          <div class="card-badge">[ OPPORTUNITY FOR INTERVENTION ]</div>
+          <div class="card-title">Gaps in Conventional Screening Workflows</div>
+          <ul class="card-list">
+            <li><strong>High Equipment Cost:</strong> Standard hospital-grade table-top fundus cameras cost 15 to 30 Lakh INR, making deployment in sub-centres economically unviable.</li>
+            <li><strong>Pupil Dilation Requirement:</strong> Pharmacological mydriasis creates temporary blurred vision for 4-6 hours, discouraging daily rural wage earners from participating in screening.</li>
+            <li><strong>Doctor Fatigue & Camp Backlogs:</strong> Manual grading of hundreds of fundus images in community camps leads to diagnostic fatigue and high inter-observer variability.</li>
+            <li><strong>Lack of Explainability:</strong> Existing automated systems act as opaque 'black boxes', failing to build clinical trust among rural medical officers.</li>
+            <li><strong>Why DRISHTI-AI:</strong> An assistive edge triage gatekeeper that screens patients in under a minute, prioritizing sight-threatening cases for immediate specialist review.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Objectives -->
+    <div class="slide" id="slide-4">
+      <div class="slide-header">
+        <div class="slide-category">DRISHTI-AI | CAPSTONE PROJECT (SIH26038)</div>
+        <div class="slide-title">Project Objectives: Engineering & Clinical Targets</div>
+      </div>
+      <div class="cards-row">
+        <div class="card info">
+          <div class="card-badge">[ TECHNICAL TARGETS ]</div>
+          <div class="card-title">Primary Technical Objectives to be Achieved</div>
+          <ul class="card-list">
+            <li><strong>Automated Optical Quality Gatekeeper:</strong> Eliminate 'garbage-in, garbage-out' by detecting blur and sensor glare at the camera edge before model inference.</li>
+            <li><strong>Multi-Model Architectural Benchmark:</strong> Systematically compare ResNet-150, MobileNet, and EfficientNet to identify the best trade-off between edge CPU latency and diagnostic sensitivity.</li>
+            <li><strong>Overcoming Extreme Class Imbalance:</strong> Formulate inverse-frequency loss weighting to ensure high sensitivity on rare sight-threatening stages (Severe NPDR and Proliferative DR).</li>
+            <li><strong>Track C Landmark Localization:</strong> Automate detection of the Optic Disc boundary, Cup-to-Disc Ratio (CDR), and Fovea centralis without manual annotations.</li>
+            <li><strong>Clinically Significant Macular Edema (CSME) Threat Assessment:</strong> Quantify physical distance from hard exudate clusters to the foveal avascular zone.</li>
+          </ul>
+        </div>
+        <div class="card info">
+          <div class="card-badge">[ DEPLOYMENT TARGETS ]</div>
+          <div class="card-title">Deployment & Clinical Interoperability Goals</div>
+          <ul class="card-list">
+            <li><strong>Real-Time Edge CPU Inference:</strong> Achieve forward pass execution in under 50 ms on standard non-GPU laptop processors.</li>
+            <li><strong>Transparent Diagnostic Justification:</strong> Generate authentic Grad-CAM saliency maps detailing microaneurysms, hemorrhages, and exudate clusters.</li>
+            <li><strong>Dual-Mode Clinical PACS Interface:</strong> Build both an International Research Console (deep technical audit) and a Doctor's Rapid Consultation Portal (1-click triage).</li>
+            <li><strong>Ayushman Bharat Digital Mission (ABDM) Integration:</strong> Generate standard FHIR R4 JSON bundles mapped to SNOMED-CT and LOINC ontologies.</li>
+            <li><strong>Operational Rural Camp Capacity Planning:</strong> Model discrete-event queueing dynamics to minimize rural patient wait times and optimize camera throughput.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: Subham (1/2) -->
+    <div class="slide" id="slide-5">
+      <div class="slide-header">
+        <div class="slide-category">SUBHAM PANIGRAHI (12312794) | DATA SCIENCE 1 - SLIDE 1 OF 2</div>
+        <div class="slide-title">Subham Panigrahi: Multi-Benchmark Dataset Curation</div>
+      </div>
+      <div class="cards-row">
+        <div class="card achieved">
+          <div class="card-badge">[ PHASE 1: WHAT HAS BEEN ACHIEVED ]</div>
+          <div class="card-title">Dataset Ingestion & Harmonization (Started)</div>
+          <ul class="card-list">
+            <li><strong>IDRiD Challenge Repository Ingestion:</strong> Ingested and parsed the official Indian Diabetic Retinopathy Image Dataset (IDRiD) challenge repository (516 patient fundus captures).</li>
+            <li><strong>Multi-Track Data Organization:</strong> Structured dataset catalogs across all three official clinical tracks: Track B (Disease Grading), Track C (Landmark Localization), and Track A (Lesion Segmentation).</li>
+            <li><strong>Standardized Clinical Scale:</strong> Standardized clinical labels from heterogeneous sources (IDRiD, APTOS-2019, EyePACS, and Messidor) onto the 5-stage International Clinical Diabetic Retinopathy (ICDR) scale.</li>
+            <li><strong>Automated Dataset Index Parsers:</strong> Formulated dataset index parsers supporting both normalized relative paths and raw image directory lookups.</li>
+          </ul>
+        </div>
+        <div class="card ongoing">
+          <div class="card-badge">[ CURRENT STATUS: WORK IN PROGRESS & NEXT STEPS ]</div>
+          <div class="card-title">Current Phase & Work Remaining</div>
+          <ul class="card-list">
+            <li><strong>Addressing Severe Class Imbalance:</strong> In the 413-image training cohort, Stage 1 (Mild NPDR) has only 20 samples compared to 136 in Stage 2; fine-tuning stratified splits to avoid zero-sample validation splits.</li>
+            <li><strong>Cross-Benchmark Harmonization:</strong> Currently standardizing different camera resolutions ($1050x1050$ up to $4288x2848$) and color profiles across multi-center datasets.</li>
+            <li><strong>Ongoing Task:</strong> Finalizing data pipeline testing across varying aperture aspect ratios and creating procedural verification datasets for edge stress testing.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: Subham (2/2) -->
+    <div class="slide" id="slide-6">
+      <div class="slide-header">
+        <div class="slide-category">SUBHAM PANIGRAHI (12312794) | DATA SCIENCE 1 - SLIDE 2 OF 2</div>
+        <div class="slide-title">Subham Panigrahi: 5-Parameter Optical IQA Gatekeeper</div>
+      </div>
+      <div class="cards-row">
+        <div class="card achieved">
+          <div class="card-badge">[ PHASE 1: WHAT HAS BEEN ACHIEVED ]</div>
+          <div class="card-title">Optical Quality Estimators Formulated (Started)</div>
+          <ul class="card-list">
+            <li><strong>Focus Blur Estimation:</strong> Formulated mathematical focus blur estimation based on the variance of the discrete Laplacian operator: Var(Laplacian(I)).</li>
+            <li><strong>Illumination Symmetry Metric:</strong> Designed a 4-quadrant illumination symmetry estimator to detect non-mydriatic lens reflex, corneal glare, and pupil shadow vignetting.</li>
+            <li><strong>Green Channel Contrast:</strong> Implemented dynamic range contrast estimation specifically on the retinal green channel (where hemoglobin vascular absorption is maximal).</li>
+            <li><strong>Composite Quality Score:</strong> Built initial composite quality score calculation (0 to 100) and 3-tier clinical action categorization: Good, Needs Enhancement, Retake Image.</li>
+          </ul>
+        </div>
+        <div class="card ongoing">
+          <div class="card-badge">[ CURRENT STATUS: WORK IN PROGRESS & NEXT STEPS ]</div>
+          <div class="card-title">Current Phase & Work Remaining</div>
+          <ul class="card-list">
+            <li><strong>Calibration Against Real Optical Defects:</strong> Tuning metric weights (blur vs illumination vs noise) against real out-of-focus and poorly illuminated camp captures.</li>
+            <li><strong>Distinguishing Cataracts vs Defocus:</strong> Currently working on differentiating patient media opacity (cataractous blur) from camera operator motion blur to avoid incorrect retake loops.</li>
+            <li><strong>Ongoing Task:</strong> Integrating the IQA gatekeeper directly into real-time camera ingestion so health workers receive instant feedback before the patient leaves the chair.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: Mrunal (1/2) -->
+    <div class="slide" id="slide-7">
+      <div class="slide-header">
+        <div class="slide-category">KONDURI MRUNAL (12316339) | DATA SCIENCE 2 - SLIDE 1 OF 2</div>
+        <div class="slide-title">Konduri Mrunal: Retinal Enhancement Pipeline</div>
+      </div>
+      <div class="cards-row">
+        <div class="card achieved">
+          <div class="card-badge">[ PHASE 1: WHAT HAS BEEN ACHIEVED ]</div>
+          <div class="card-title">Enhancement Pipeline Setup (Started)</div>
+          <ul class="card-list">
+            <li><strong>CIELAB Color Decoupling:</strong> Decoupled RGB color channels into the CIELAB (L*a*b*) color space, isolating perceptual luminance (L*) from chromaticity (a*, b*) to prevent color distortion.</li>
+            <li><strong>Rayleigh CLAHE Equalization:</strong> Implemented initial Rayleigh-distribution Contrast Limited Adaptive Histogram Equalization (CLAHE) on the L* channel to sharpen microaneurysms and hemorrhages.</li>
+            <li><strong>Background Illumination Flattening:</strong> Formulated morphological background subtraction using a disk structuring element to counteract non-uniform illumination falloff.</li>
+            <li><strong>Median Noise Suppression:</strong> Integrated edge-preserving 2D median filtering (3x3 kernel) to suppress high-frequency digital camera sensor noise.</li>
+          </ul>
+        </div>
+        <div class="card ongoing">
+          <div class="card-badge">[ CURRENT STATUS: WORK IN PROGRESS & NEXT STEPS ]</div>
+          <div class="card-title">Current Phase & Work Remaining</div>
+          <ul class="card-list">
+            <li><strong>Hyperparameter Optimization:</strong> Currently experimenting with CLAHE clip limits (1.5 to 3.0) and tile grid dimensions (8x8 vs 16x16) across different fundus camera makes.</li>
+            <li><strong>Vascular Edge Preservation:</strong> Validating that illumination correction does not inadvertently erode delicate neovascularization networks in Stage 4 scans.</li>
+            <li><strong>Ongoing Task:</strong> Quantifying objective image enhancement metrics (PSNR, SSIM, Contrast Improvement Index) across the full dataset cohort.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: Mrunal (2/2) -->
+    <div class="slide" id="slide-8">
+      <div class="slide-header">
+        <div class="slide-category">KONDURI MRUNAL (12316339) | DATA SCIENCE 2 - SLIDE 2 OF 2</div>
+        <div class="slide-title">Konduri Mrunal: Rural Camp Queueing Simulation</div>
+      </div>
+      <div class="cards-row">
+        <div class="card achieved">
+          <div class="card-badge">[ PHASE 1: WHAT HAS BEEN ACHIEVED ]</div>
+          <div class="card-title">Camp Queueing Model Initialization (Started)</div>
+          <ul class="card-list">
+            <li><strong>M/M/c Erlang-C Discrete Model:</strong> Initialized an M/M/c Erlang-C discrete-event queueing model simulating an 8-hour rural primary health centre screening camp.</li>
+            <li><strong>Arrival & Service Modeling:</strong> Modeled patient arrival patterns (lambda) and camera acquisition positioning times (mu = 3.5 minutes per patient).</li>
+            <li><strong>Single vs Dual Camera Setup:</strong> Formulated theoretical comparison curves between single-camera (M/M/1) and dual-camera (M/M/2) camp configurations.</li>
+            <li><strong>Bottleneck Identification:</strong> Identified that the optical camera capture step—not the sub-second AI inference—represents the physical operational bottleneck in rural camps.</li>
+          </ul>
+        </div>
+        <div class="card ongoing">
+          <div class="card-badge">[ CURRENT STATUS: WORK IN PROGRESS & NEXT STEPS ]</div>
+          <div class="card-title">Current Phase & Work Remaining</div>
+          <ul class="card-list">
+            <li><strong>Field Data Calibration:</strong> Currently collecting empirical distribution data on rural patient intake, registration delay, and operator positioning variance.</li>
+            <li><strong>Dynamic Surge Modeling:</strong> Incorporating non-stationary arrival surges (e.g. morning crowd peaks typical in village screening camps).</li>
+            <li><strong>Ongoing Task:</strong> Linking queue metrics directly into the clinical workstation dashboard to assist camp coordinators with staffing and camera allocation in real time.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: Rajbardhan (1/2) -->
+    <div class="slide" id="slide-9">
+      <div class="slide-header">
+        <div class="slide-category">RAJBARDHAN KUMAR (12326119) | MACHINE LEARNING 1 - SLIDE 1 OF 2</div>
+        <div class="slide-title">Rajbardhan Kumar: MobileNetV2 Identity &amp; Training Setup</div>
+      </div>
+      <div class="cards-row">
+        <div class="card achieved">
+          <div class="card-badge">[ PHASE 1: WHAT HAS BEEN ACHIEVED ]</div>
+          <div class="card-title">MobileNetV2 Model Identity &amp; Surgery (Achieved)</div>
+          <ul class="card-list">
+            <li><strong>Backbone:</strong> MobileNetV2 (Sandler et al., CVPR 2018) on PyTorch 2.14 / Torchvision 0.29 with ImageNet-1K pretrained weights (224&times;224&times;3 RGB from 4288&times;2848).</li>
+            <li><strong>Parameter Budget:</strong> 2,230,277 Total (~2.23M) — 1,687,749 Trainable (top blocks 14–18 + head) and 542,528 Frozen (early blocks 0–13).</li>
+            <li><strong>Compact Footprint:</strong> 8.7 MB (<code>.pth</code>) and 2.77 MB (quantized <code>.tflite</code>) — ~60% smaller than EfficientNet-B0 (5.3M) and ~11.5&times; smaller than ResNet-50 (25.6M).</li>
+            <li><strong>Loss &amp; Optimizer:</strong> Inverse-Frequency Weighted Cross-Entropy <code>w=[0.62, 4.13, 0.61, 1.12, 1.69]</code>; AdamW (lr=1e-4, decay=1e-4) + Cosine Annealing (15 epochs, grad clip &le; 1.0).</li>
+          </ul>
+        </div>
+        <div class="card ongoing">
+          <div class="card-badge">[ CURRENT STATUS: WORK IN PROGRESS &amp; NEXT STEPS ]</div>
+          <div class="card-title">Preprocessing Integration &amp; Ongoing Work</div>
+          <ul class="card-list">
+            <li><strong>Preprocessing Pipeline:</strong> Integrated CIELAB Rayleigh CLAHE (clipLimit=2.0, 8&times;8 grid) on L*-channel + Circular Mask Crop to isolate retinal vasculature.</li>
+            <li><strong>Ongoing Work - Grade 1 Scarcity:</strong> Mild NPDR comprises only ~4.8% of the test set (N1=5) with subtle &lt;15 &mu;m microaneurysms; exploring focal loss &amp; oversampling.</li>
+            <li><strong>Ongoing Task:</strong> Validating quantized <code>.tflite</code> inference parity against the PyTorch FP32 checkpoint on target ARM/x86 edge hardware.</li>
+            <li><strong>Next Step:</strong> Cross-validating MobileNetV2 feature extraction against ResNet-150 (Priyam) and EfficientNet-B0 (Likhith) under unified IDRiD splits.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 10: Rajbardhan (2/2) -->
+    <div class="slide" id="slide-10">
+      <div class="slide-header">
+        <div class="slide-category">RAJBARDHAN KUMAR (12326119) | MACHINE LEARNING 1 - SLIDE 2 OF 2</div>
+        <div class="slide-title">Rajbardhan Kumar: IDRiD Track B Benchmarks (N=103)</div>
+      </div>
+      <div class="cards-row">
+        <div class="card achieved">
+          <div class="card-badge">[ PHASE 1: WHAT HAS BEEN ACHIEVED ]</div>
+          <div class="card-title">Hold-Out Test Set Benchmarks (N=103) Achieved</div>
+          <ul class="card-list">
+            <li><strong>Referable DR Sensitivity:</strong> 85.94% (Exceeds WHO &amp; NHS &ge; 80.0% clinical screening threshold for Grade &ge; 2).</li>
+            <li><strong>Referable DR Specificity:</strong> 71.79% (&ge; 70.0% target), minimizing false-positive load on tertiary eye clinics (TP=55, FN=9, FP=11, TN=28).</li>
+            <li><strong>Quadratic Weighted Kappa (&kappa;<sub>w</sub>):</strong> 0.5823 (&gt; 0.50 target), showing substantial ordinal agreement across 5 ICDR stages.</li>
+            <li><strong>Binary DR Screening (Grade 0 vs 1–4):</strong> 80.58% Accuracy (82.6% Sens, 64.7% Spec); Overall 5-class Accuracy: 46.60%.</li>
+            <li><strong>Edge Latency:</strong> 43.47 ms on non-GPU CPU (~23.0 FPS, well under 100 ms target); ~8–12 ms projected on T4 GPU (&gt;85 FPS).</li>
+          </ul>
+        </div>
+        <div class="card ongoing">
+          <div class="card-badge">[ CURRENT STATUS: WORK IN PROGRESS &amp; NEXT STEPS ]</div>
+          <div class="card-title">Current Phase &amp; Work Remaining</div>
+          <ul class="card-list">
+            <li><strong>Hierarchical Triage Validation:</strong> Level 1 (Any DR: 80.58% acc) &rarr; Level 2 (Referable DR: 85.94% sens) pipeline ready for clinical workstation integration.</li>
+            <li><strong>Addressing Fine-Grained Recall:</strong> Improving Grade 1 (0.00% recall, N=5) and Grade 3 (31.58% recall, N=19) discrimination via multi-scale patching.</li>
+            <li><strong>External Dataset Generalization:</strong> Testing the trained IDRiD MobileNetV2 weights on APTOS-2019, Messidor, and EyePACS cohorts (work in progress).</li>
+            <li><strong>Ongoing Task:</strong> Packaging the 2.77 MB <code>.tflite</code> artifact for offline Android/handheld ophthalmoscope deployment.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 11: Priyam (1/2) -->
+    <div class="slide" id="slide-11">
+      <div class="slide-header">
+        <div class="slide-category">PRIYAM SAXENA (12313674) | MACHINE LEARNING 2 - SLIDE 1 OF 2</div>
+        <div class="slide-title">Priyam Saxena: ResNet-150 Backbone Architecture</div>
+      </div>
+      <div class="cards-row">
+        <div class="card achieved">
+          <div class="card-badge">[ PHASE 1: WHAT HAS BEEN ACHIEVED ]</div>
+          <div class="card-title">ResNet-150/152 Architecture Setup (Started)</div>
+          <ul class="card-list">
+            <li><strong>Deep Residual Backbone:</strong> Implemented the deep residual transfer learning backbone (ResNet-150 / ResNet-152, 152 layers, ~60.2M parameters) featuring bottleneck residual blocks [1x1, 3x3, 1x1].</li>
+            <li><strong>Custom Network Surgery:</strong> Stripped ImageNet head, attached Adaptive Average Pooling, Dropout (p=0.40), and 5-class linear projection head.</li>
+            <li><strong>Layer-Wise Fine-Tuning:</strong> Froze early feature extraction stages (Layers 1 to 3) and fine-tuned Layer 4 + classification head to specialize on retinal microvascular lesions.</li>
+            <li><strong>CPU-Optimized Forward Inference:</strong> Engineered CPU-optimized forward inference pipeline achieving ~42.5 ms execution latency on standard field laptop processors.</li>
+          </ul>
+        </div>
+        <div class="card ongoing">
+          <div class="card-badge">[ CURRENT STATUS: WORK IN PROGRESS & NEXT STEPS ]</div>
+          <div class="card-title">Current Phase & Work Remaining</div>
+          <ul class="card-list">
+            <li><strong>Inverse Class Weighting Calibration:</strong> Fine-tuning class penalty weights (w_c = N / 5N_c) in CrossEntropyLoss to eliminate misclassification of rare Severe NPDR cases.</li>
+            <li><strong>Cosine Annealing Optimization:</strong> Tuning warm restart periods and weight decay (1e-4) to prevent overfitting on subtle fundus artifacts.</li>
+            <li><strong>Ongoing Task:</strong> Running multi-seed cross-validation across the 516-patient IDRiD cohort to verify statistical stability.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 12: Priyam (2/2) -->
+    <div class="slide" id="slide-12">
+      <div class="slide-header">
+        <div class="slide-category">PRIYAM SAXENA (12313674) | MACHINE LEARNING 2 - SLIDE 2 OF 2</div>
+        <div class="slide-title">Priyam Saxena: Track C Landmarks & Clinical Triage</div>
+      </div>
+      <div class="cards-row">
+        <div class="card achieved">
+          <div class="card-badge">[ PHASE 1: WHAT HAS BEEN ACHIEVED ]</div>
+          <div class="card-title">Landmark Localization & Triage Logic (Started)</div>
+          <ul class="card-list">
+            <li><strong>Optic Disc (OD) Boundary Detection:</strong> Developed initial Optic Disc detection using Circular Hough Transform and brightness thresholding.</li>
+            <li><strong>Cup-to-Disc Ratio (CDR) Estimation:</strong> Formulated Cup-to-Disc Ratio estimation to screen for suspected secondary glaucoma (CDR &gt; 0.50 alert).</li>
+            <li><strong>Fovea Centralis Spatial Localization:</strong> Implemented geometric temporal search vector (2.5 x OD diameter) and parabolic intensity minimum search to pinpoint the Fovea.</li>
+            <li><strong>Clinical Referral Triage Logic:</strong> Stage 0-1 mapped to Routine PHC Surveillance; Stage 2-4 mapped to Specialist Referral (30-day, 7-day, or 24-hr emergency).</li>
+          </ul>
+        </div>
+        <div class="card ongoing">
+          <div class="card-badge">[ CURRENT STATUS: WORK IN PROGRESS & NEXT STEPS ]</div>
+          <div class="card-title">Current Phase & Work Remaining</div>
+          <ul class="card-list">
+            <li><strong>Clinically Significant Macular Edema (CSME) Threat Scoring:</strong> Currently testing Euclidean distance calculation between detected hard exudates and foveal coordinates (500 &mu;m threshold).</li>
+            <li><strong>Calibration Against IDRiD Track C Ground Truths:</strong> Validating automated OD and Fovea pixel coordinates against official expert physician markups.</li>
+            <li><strong>Ongoing Task:</strong> Expanding the automated unit testing suite and profiling multi-class Quadratic Weighted Kappa (QWK) against test hold-out sets.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 13: Likhith (1/2) -->
+    <div class="slide" id="slide-13">
+      <div class="slide-header">
+        <div class="slide-category">KADAMBALA LIKHITH (12314034) | MACHINE LEARNING 3 - SLIDE 1 OF 2</div>
+        <div class="slide-title">Kadambala Likhith: EfficientNet Backbone Architecture</div>
+      </div>
+      <div class="cards-row">
+        <div class="card achieved">
+          <div class="card-badge">[ PHASE 1: WHAT HAS BEEN ACHIEVED ]</div>
+          <div class="card-title">EfficientNet Architecture Setup (Started)</div>
+          <ul class="card-list">
+            <li><strong>Compound Scaled Architecture:</strong> Configured the EfficientNet (EfficientNet-B0) backbone utilizing compound scaling to balance depth, width, and resolution (~5.3M parameters).</li>
+            <li><strong>Custom Head Adaptation:</strong> Conducted network surgery on the classification head: connected Dropout (p=0.40) and Dense projection layer to 5-unit ICDR stage outputs.</li>
+            <li><strong>Layer Freezing Strategy:</strong> Implemented layer freezing strategy: preserved early MBConv stages (0 to 4) while keeping top MBConv blocks (5 to 8) trainable.</li>
+            <li><strong>Retinal DataLoader Pipeline:</strong> Constructed training and evaluation dataloaders with standard ImageNet normalization and retinal data augmentations.</li>
+          </ul>
+        </div>
+        <div class="card ongoing">
+          <div class="card-badge">[ CURRENT STATUS: MEASURED ON IDRID • WORK IN PROGRESS ]</div>
+          <div class="card-title">Measured IDRiD Results (N=103) &amp; Work Remaining</div>
+          <ul class="card-list">
+            <li><strong>Achieved on IDRiD Track B (N=103):</strong> Highest QWK (0.6473), 54.37% 5-class Acc, 83.50% Binary Acc, 84.38% Referable Sens, 79.49% Spec at 41.51 ms CPU.</li>
+            <li><strong>Compact Footprint:</strong> 4,013,953 total params (~4.01M), 3,705,293 trainable, 15.60 MB (<code>.pth</code>) — running in real time under 45 ms on non-GPU CPUs.</li>
+            <li><strong>Work Remaining:</strong> External cross-dataset validation on APTOS-2019, Messidor, and EyePACS + wiring <code>efficientnet_b0</code> into <code>classification/build_model.py</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 14: Likhith (2/2) -->
+    <div class="slide" id="slide-14">
+      <div class="slide-header">
+        <div class="slide-category">KADAMBALA LIKHITH (12314034) | MACHINE LEARNING 3 - SLIDE 2 OF 2</div>
+        <div class="slide-title">Kadambala Likhith: Grad-CAM Explainable AI & Roadmap</div>
+      </div>
+      <div class="cards-row">
+        <div class="card achieved">
+          <div class="card-badge">[ PHASE 1: WHAT HAS BEEN ACHIEVED ]</div>
+          <div class="card-title">Grad-CAM Explainability Engine (Started)</div>
+          <ul class="card-list">
+            <li><strong>Target Layer Verification:</strong> Hooked <code>model.features[-1]</code> (1&times;1 pointwise expansion conv outputting 1,280 channels at 7&times;7 spatial resolution) in MobileNetV2.</li>
+            <li><strong>Neuron Importance Weights:</strong> Computed via global average pooling of partial derivatives: &alpha;<sub>k</sub><sup>c</sup> = (1/Z) &sum;(&part;Y<sup>c</sup>/&part;A<sup>k</sup>), followed by ReLU.</li>
+            <li><strong>Clinical Verification (Grade 2 Moderate NPDR):</strong> Localized saliency over hard exudate clusters and punctate microaneurysms in the macular periphery.</li>
+            <li><strong>Clinical Verification (Grade 4 PDR):</strong> Diffuse high-intensity activation spanning neovascular tufts near the optic disc and preretinal hemorrhages.</li>
+          </ul>
+        </div>
+        <div class="card ongoing">
+          <div class="card-badge">[ CURRENT STATUS: WORK IN PROGRESS & NEXT STEPS ]</div>
+          <div class="card-title">Current Phase & Work Remaining</div>
+          <ul class="card-list">
+            <li><strong>Automated Lesion Bounding Boxes:</strong> Currently refining Otsu adaptive thresholding and contour extraction to draw precise bounding boxes around microaneurysms.</li>
+            <li><strong>Anatomical Quadrant Mapping:</strong> Developing spatial mapping of lesion centroids into 4 physiological quadrants (Superotemporal, Inferotemporal, etc.).</li>
+            <li><strong>Ongoing Task:</strong> Generating structured natural language clinical justifications explaining model visual attention to non-specialist rural healthcare workers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 15: Vaibhav (1/2) -->
+    <div class="slide" id="slide-15">
+      <div class="slide-header">
+        <div class="slide-category">VAIBHAV RAJ (12325142) | FULL STACK & INTEGRATION - SLIDE 1 OF 2</div>
+        <div class="slide-title">Vaibhav Raj: Dual-Mode Clinical PACS Workstation</div>
+      </div>
+      <div class="cards-row">
+        <div class="card achieved">
+          <div class="card-badge">[ PHASE 1: WHAT HAS BEEN ACHIEVED ]</div>
+          <div class="card-title">Workstation Interface Setup (Started)</div>
+          <ul class="card-list">
+            <li><strong>Dual-Mode Web Diagnostic Architecture:</strong> Engineered the dual-mode web diagnostic workstation architecture in app.py.</li>
+            <li><strong>Mode 1 - International Research Console (/):</strong> 3-column clinical PACS diagnostic layout (Study metadata -> Calibrated viewport -> Triage decision).</li>
+            <li><strong>Interactive Viewport Controls:</strong> Integrated interactive viewport controls: zoom/pan, retinal laterality flip (OD vs OS), 3 layout orientations (Horizontal Split, 3-Column, Vertical), and 5 surgical accent palettes.</li>
+            <li><strong>Mode 2 - Doctor's Rapid Consultation Portal (/doctor):</strong> High-clarity physician triage screen displaying ICDR stage, referral timeline, and landmark measurements.</li>
+          </ul>
+        </div>
+        <div class="card ongoing">
+          <div class="card-badge">[ CURRENT STATUS: WORK IN PROGRESS & NEXT STEPS ]</div>
+          <div class="card-title">Current Phase & Work Remaining</div>
+          <ul class="card-list">
+            <li><strong>Dynamic Model Selector Integration:</strong> Currently connecting backend REST endpoints to allow instant switching between ResNet-150, MobileNet, and EfficientNet in the UI.</li>
+            <li><strong>Darkroom PACS Contrast Optimization:</strong> Enhancing dark theme legibility across high-resolution retina canvases for low-ambient examination rooms.</li>
+            <li><strong>Ongoing Task:</strong> Linking live caliper measurements (micrometers) directly to the interactive HTML5 canvas.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 16: Vaibhav (2/2) -->
+    <div class="slide" id="slide-16">
+      <div class="slide-header">
+        <div class="slide-category">VAIBHAV RAJ (12325142) | FULL STACK & INTEGRATION - SLIDE 2 OF 2</div>
+        <div class="slide-title">Vaibhav Raj: ABDM FHIR R4 Interop & Master Orchestrator</div>
+      </div>
+      <div class="cards-row">
+        <div class="card achieved">
+          <div class="card-badge">[ PHASE 1: WHAT HAS BEEN ACHIEVED ]</div>
+          <div class="card-title">Interoperability & CLI Setup (Started)</div>
+          <ul class="card-list">
+            <li><strong>ABDM FHIR R4 JSON Bundle Generation:</strong> Built reports/export_fhir.py generating Ayushman Bharat Digital Mission (ABDM) FHIR R4 JSON diagnostic report bundles.</li>
+            <li><strong>International Coding Standards:</strong> Mapped clinical findings to international ontologies: LOINC 59282-4 (DR study), LOINC 8687-6 (Fundus photo), and SNOMED-CT clinical codes.</li>
+            <li><strong>Unified Multi-Mode CLI Orchestrator:</strong> Developed unified multi-mode CLI entry point (main.py) supporting --mode ui, --mode predict, --mode quality, and --mode simulate.</li>
+            <li><strong>Single-Page A4 Consultation Printout:</strong> Created zero-overhead single-page A4 print stylesheet in the Doctor Portal for formal hospital stationery.</li>
+          </ul>
+        </div>
+        <div class="card ongoing">
+          <div class="card-badge">[ CURRENT STATUS: WORK IN PROGRESS & NEXT STEPS ]</div>
+          <div class="card-title">Current Phase & Work Remaining</div>
+          <ul class="card-list">
+            <li><strong>Telemedicine Provenance & Signatures:</strong> Implementing digital physician signature sign-off lines and cryptographic checksum verification in the FHIR output.</li>
+            <li><strong>Subsystem Decoupling:</strong> Ensuring all modules communicate over typed JSON interfaces with zero memory leaks during continuous 8-hour camp operation.</li>
+            <li><strong>Ongoing Task:</strong> Conducting end-to-end integration stress tests simulating high-volume patient batches.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 17: Stage-Wise Breakdown & Hierarchical Triage (N=103) -->
+    <div class="slide" id="slide-17">
+      <div class="slide-header">
+        <div class="slide-category">DRISHTI-AI | IDRID TRACK B TEST COHORT BENCHMARK</div>
+        <div class="slide-title">MobileNetV2 Stage-Wise Breakdown &amp; Hierarchical Triage (N=103)</div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Stage</th><th>Clinical Label</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>Support</th><th>Key Clinical Lesions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Grade 0</td><td>No Apparent DR</td><td>62.86%</td><td>64.71%</td><td>0.6377</td><td>34</td><td>Healthy retina, intact vasculature</td></tr>
+          <tr><td>Grade 1</td><td>Mild NPDR</td><td>0.00%</td><td>0.00%</td><td>0.0000</td><td>5</td><td>Microaneurysms only (severe scarcity)</td></tr>
+          <tr><td>Grade 2</td><td>Moderate NPDR</td><td>52.00%</td><td>40.62%</td><td>0.4561</td><td>32</td><td>Dot/blot hemorrhages, hard exudates</td></tr>
+          <tr><td>Grade 3</td><td>Severe NPDR</td><td>33.33%</td><td>31.58%</td><td>0.3243</td><td>19</td><td>4-2-1 rule: venous beading, IRMA</td></tr>
+          <tr><td>Grade 4</td><td>Proliferative DR</td><td>30.43%</td><td>53.85%</td><td>0.3889</td><td>13</td><td>Neovascularization, vitreous hemorrhage</td></tr>
+          <tr><td>Macro Avg</td><td>Unweighted (5-Class)</td><td>35.73%</td><td>38.15%</td><td>0.3614</td><td>103</td><td>Unweighted average across 5 stages</td></tr>
+          <tr class="highlight"><td>Weighted Avg</td><td>Frequency-Weighted</td><td>46.89%</td><td>46.60%</td><td>0.4611</td><td>103</td><td>QWK (&kappa;<sub>w</sub>) = 0.5823 (&gt; 0.50 target)</td></tr>
+        </tbody>
+      </table>
+      <div class="cards-row">
+        <div class="card achieved" style="padding: 14px 18px;">
+          <div class="card-badge">[ PHASE 1: WHAT HAS BEEN ACHIEVED ]</div>
+          <div class="card-title" style="font-size: 1rem; margin-bottom: 6px;">Two-Tier Hierarchical Clinical Triage</div>
+          <ul class="card-list" style="font-size: 0.82rem;">
+            <li><strong>Level 1 (Any DR vs No DR):</strong> 80.58% Accuracy | 82.6% Sensitivity | 64.7% Specificity.</li>
+            <li><strong>Level 2 (Referable DR Grade &ge; 2):</strong> 85.94% Sensitivity (WHO &ge;80%) | 71.79% Specificity (TP=55, FN=9, FP=11, TN=28).</li>
+          </ul>
+        </div>
+        <div class="card ongoing" style="padding: 14px 18px;">
+          <div class="card-badge">[ CURRENT STATUS: WORK IN PROGRESS &amp; NEXT STEPS ]</div>
+          <div class="card-title" style="font-size: 1rem; margin-bottom: 6px;">Clinical Note on Grade 1 &amp; Ongoing Tuning</div>
+          <ul class="card-list" style="font-size: 0.82rem;">
+            <li><strong>Grade 1 Scarcity:</strong> (~4.8% of test set, N1=5) consists solely of subtle &lt;15 &mu;m microaneurysms; often grouped into non-referable triage (Gulshan et al., JAMA 2016).</li>
+            <li><strong>Work in Progress:</strong> Refining focal loss &amp; multi-scale crops to boost early-stage sensitivity without sacrificing Referable DR recall.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 18: Architectural Comparison & Consolidated Roadmap -->
+    <div class="slide" id="slide-18">
+      <div class="slide-header">
+        <div class="slide-category">DRISHTI-AI | MULTI-MODEL BENCHMARK &amp; NEXT MILESTONES</div>
+        <div class="slide-title">Comparative Vision Backbone Study &amp; Consolidated Roadmap</div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Architecture (Owner)</th><th>Params</th><th>Size</th><th>CPU Latency</th><th>QWK</th><th>Sensitivity</th><th>Specificity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight"><td>EfficientNet-B0 (Likhith) [MEASURED]</td><td>4.01 M</td><td>15.6 MB</td><td>41.5 ms</td><td>0.6473</td><td>84.38%</td><td>79.49%</td></tr>
+          <tr class="highlight"><td>MobileNetV2 (Rajbardhan) [MEASURED]</td><td>2.23 M</td><td>8.7 MB</td><td>43.5 ms</td><td>0.5823</td><td>85.94%</td><td>71.79%</td></tr>
+          <tr><td>MobileNetV2 (No Weighted Loss)</td><td>2.23 M</td><td>8.75 MB</td><td>36.5 ms</td><td>0.5264</td><td>82.81%</td><td>64.10%</td></tr>
+          <tr><td>MobileNetV2 (Raw RGB, No CLAHE)</td><td>2.23 M</td><td>8.75 MB</td><td>32.7 ms</td><td>0.5006</td><td>87.50%</td><td>58.97%</td></tr>
+          <tr><td>ResNet-152 Saved (Priyam) [MEASURED]</td><td>58.15 M</td><td>666.8 MB</td><td>256.0 ms</td><td>0.2034</td><td>54.69%</td><td>82.05%</td></tr>
+          <tr><td>ResNet-50 / VGG-16 / ViT-B (Ref)</td><td>25–138M</td><td>98–528MB</td><td>145–510ms</td><td>--</td><td>84–89%</td><td>--</td></tr>
+        </tbody>
+      </table>
+      <div class="cards-row">
+        <div class="card achieved" style="padding: 14px 18px;">
+          <div class="card-badge">[ KEY MEASURED ABLATION &amp; MODEL TAKEAWAYS ]</div>
+          <div class="card-title" style="font-size: 1rem; margin-bottom: 6px;">Empirical Proof on IDRiD (N=103)</div>
+          <ul class="card-list" style="font-size: 0.82rem;">
+            <li><strong>CIELAB CLAHE + Weighted Loss Proven:</strong> Removing CLAHE drops QWK (0.5823 &rarr; 0.5006) &amp; Spec (71.8% &rarr; 59.0%); removing weights drops QWK to 0.5264.</li>
+            <li><strong>Compact Edge Models Dominate:</strong> EfficientNet-B0 (0.6473 QWK, 41.5 ms) &amp; MobileNetV2 (85.94% sens, 8.7 MB) beat the 666.8 MB ResNet-152 checkpoint (0.2034 QWK, 256 ms).</li>
+          </ul>
+        </div>
+        <div class="card ongoing" style="padding: 14px 18px;">
+          <div class="card-badge">[ CURRENT STATUS: WORK IN PROGRESS &amp; NEXT STEPS ]</div>
+          <div class="card-title" style="font-size: 1rem; margin-bottom: 6px;">Consolidated Work Still To Do</div>
+          <ul class="card-list" style="font-size: 0.82rem;">
+            <li><strong>Cross-Model External Validation:</strong> Complete multi-epoch training &amp; external validation for ResNet-150 (Priyam) and EfficientNet-B0 (Likhith) on APTOS/Messidor/EyePACS.</li>
+            <li><strong>End-to-End Field Trials:</strong> Connect IQA Gatekeeper &rarr; CLAHE &rarr; Inference &rarr; Grad-CAM &rarr; ABDM FHIR R4 in rural camp stress tests with ophthalmologists.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 19: Visual Analytics - Confusion Matrix & Stage-Wise Metrics -->
+    <div class="slide" id="slide-19">
+      <div class="slide-header">
+        <div class="slide-category">DRISHTI-AI | MOBILENETV2 DIAGNOSTIC PERFORMANCE PLOTS</div>
+        <div class="slide-title">Visual Analytics: Confusion Matrix &amp; Stage-Wise Metrics (N=103)</div>
+      </div>
+      <div style="text-align: center; margin-bottom: 10px;">
+        <img src="figures/chart1_confusion_and_metrics.png" alt="Confusion Matrix and Stage-Wise Metrics" style="max-width: 100%; max-height: 390px; border-radius: 8px; border: 1px solid var(--border);">
+      </div>
+      <div class="card info" style="padding: 12px 18px;">
+        <div class="card-badge">[ KEY DIAGNOSTIC OBSERVATION ]</div>
+        <ul class="card-list" style="font-size: 0.85rem; margin-bottom: 0;">
+          <li>Strong separation on Healthy (Grade 0: 64.7% recall) and Proliferative DR (Grade 4: 53.9% recall), yielding <strong>85.94% Referable DR sensitivity</strong> and <strong>0.5823 QWK</strong>; Grade 1 (N=5) remains an active focus for focal-loss &amp; multi-scale tuning.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SLIDE 20: Which Model Shows Best Results & Why? -->
+    <div class="slide" id="slide-20">
+      <div class="slide-header">
+        <div class="slide-category">DRISHTI-AI | COMPARATIVE MODEL SELECTION ANALYSIS</div>
+        <div class="slide-title">Which Model Shows the Best Results &amp; Why?</div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: stretch; flex: 1;">
+        <div style="display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 10px; border: 1.5px solid var(--border); padding: 8px;">
+          <img src="figures/chart2_model_tradeoff.png" alt="Model Trade-Off Plot" style="max-width: 100%; max-height: 450px;">
+        </div>
+        <div class="card achieved" style="padding: 18px 20px;">
+          <div class="card-badge">[ OPTIMAL EDGE MODEL WINNERS ]</div>
+          <div class="card-title" style="font-size: 1.08rem;">Edge Winners: EfficientNet-B0 &amp; MobileNetV2</div>
+          <ul class="card-list" style="font-size: 0.84rem;">
+            <li><strong>Best Overall Balance (EfficientNet-B0, Likhith):</strong> Highest measured QWK (0.6473), 54.37% 5-class Acc, 83.50% Binary Acc, 84.38% Sens, 79.49% Spec at 41.51 ms CPU.</li>
+            <li><strong>Best Sensitivity &amp; Footprint (MobileNetV2, Rajbardhan):</strong> Highest Referable DR Sensitivity (85.94%), smallest size (8.7 MB <code>.pth</code> / 2.77 MB <code>.tflite</code>), 43.47 ms CPU.</li>
+            <li><strong>Saved ResNet-152 (Priyam):</strong> 256.0 ms CPU (6&times; slower) and 666.8 MB on disk with 0.2034 QWK — proving compact edge-tuned models win for rural PHCs.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 21: Edge Latency & Storage Footprint + Work in Progress -->
+    <div class="slide" id="slide-21">
+      <div class="slide-header">
+        <div class="slide-category">DRISHTI-AI | RESOURCE EFFICIENCY &amp; WORK IN PROGRESS</div>
+        <div class="slide-title">Edge Latency &amp; Storage Footprint + Ongoing Project Roadmap</div>
+      </div>
+      <div style="text-align: center; margin-bottom: 12px;">
+        <img src="figures/chart3_latency_size_bars.png" alt="Latency and Storage Comparison" style="max-width: 100%; max-height: 360px; border-radius: 8px; border: 1px solid var(--border);">
+      </div>
+      <div class="card ongoing" style="padding: 12px 18px;">
+        <div class="card-badge">[ MULTI-MODEL COMPARATIVE PAPER PIPELINE • WORK STILL TO DO ]</div>
+        <ul class="card-list" style="font-size: 0.85rem; margin-bottom: 0;">
+          <li><strong>Reproducible Colab Notebooks Ready:</strong> <code>DRISHTI_AI_EfficientNetB0.ipynb</code> (Likhith), <code>DRISHTI_AI_ResNet150.ipynb</code> (Priyam), and <code>DRISHTI_AI_Ablation_and_Comparison.ipynb</code> (Raw RGB vs CLAHE &amp; Unweighted vs Weighted Loss on N=103). Active work continues on executing these comparative runs, external validation, and rural camp field trials.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="nav-hints">Use Left / Right arrow keys or buttons to navigate slides</div>
+    <div class="slide-indicator" id="slide-num">Slide 1 of 21</div>
+    <div class="btn-group">
+      <button onclick="prevSlide()">❮ Previous</button>
+      <button onclick="nextSlide()">Next ❯</button>
+      <button onclick="toggleFullscreen()">⛶ Fullscreen</button>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 21;
+
+    function showSlide(n) {
+      if (n < 1) n = 1;
+      if (n > totalSlides) n = totalSlides;
+      currentSlide = n;
+
+      for (let i = 1; i <= totalSlides; i++) {
+        const slide = document.getElementById('slide-' + i);
+        if (slide) {
+          slide.classList.remove('active');
+          if (i === currentSlide) {
+            slide.classList.add('active');
+          }
+        }
+      }
+
+      document.getElementById('slide-num').innerText = `Slide ${currentSlide} of ${totalSlides}`;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        showSlide(currentSlide + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        showSlide(currentSlide - 1);
+      }
+    }
+
+    function toggleFullscreen() {
+      const elem = document.getElementById("deck");
+      if (!document.fullscreenElement) {
+        elem.requestFullscreen().catch(err => {
+          alert(`Error attempting to enable fullscreen: ${err.message}`);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'Home') {
+        showSlide(1);
+      } else if (e.key === 'End') {
+        showSlide(totalSlides);
+      }
+    });
+  </script>
+</body>
+</html>
